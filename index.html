@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing My First Essay</title>
+<meta name="claude:search" content="A kid-friendly essay writing studio for 4th and 5th graders, aligned to North Carolina ELA writing standards. Students learn the parts of an opinion, informative or narrative essay in simple words, watch YouTube lessons, read a labeled example, fill in a planning template, write, and get their essay graded with a rubric and corrected mistakes explained. Looks like a ruled school notebook with a pencil-yellow accent and an essay hamburger diagram. Includes saved notes and a printable PDF report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging classroom helper; short sentences a 9-year-old can read.
+   IDEA: a wide-ruled school notebook with a pencil tucked in it.
+   PICTURE: the essay hamburger (bun = intro, fillings = body, bun = conclusion), and the ruled writing page itself.
+   COLOUR and TYPE: white paper, notebook-blue rules, red margin line, pencil yellow accent; Fredoka titles, Atkinson Hyperlegible body.
+   LAYOUT: sticky tab row of steps; each step one calm column; editor on ruled paper; stacks under 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121a2e);--paper:light-dark(#ffffff,#18223a);--ink:light-dark(#1c2541,#eef2fb);--soft:light-dark(#5a6480,#a9b3cc);
+--rule:light-dark(#cfe0f6,#2b3a5c);--margin:light-dark(#ef8a8a,#c25a5a);--blue:light-dark(#2f6fd6,#7fb0ff);
+--pencil:#ffc533;--pencil-d:light-dark(#8a5a00,#ffd875);--band:light-dark(#eef5ff,#0f1627);--line:light-dark(#dfe5ef,#2a3553);
+--good:light-dark(#1d7a4d,#6fd3a0);--bad:light-dark(#c23b3b,#ff9090);--mark:light-dark(#ffe7a3,#5b4a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+a{color:var(--blue)}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--band);padding-bottom:18px;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.sub{color:var(--soft);margin:0 0 14px;max-width:60ch}
+.pick{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;color:var(--ink);font:600 16px Fredoka,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seglab{font-weight:700;font-size:14px;color:var(--soft);margin-right:6px}
+.pencil{width:150px;height:auto}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px) 0}
+nav.tabs a{flex:none;text-decoration:none;color:var(--soft);font:600 16px Fredoka,sans-serif;padding:10px 14px 12px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center;gap:8px}
+nav.tabs a .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
+nav.tabs a[aria-current=page]{color:var(--ink);background:var(--band);box-shadow:inset 0 -4px 0 var(--pencil)}
+nav.tabs a[aria-current=page] .n{background:var(--pencil);color:#1c2541}
+section.view{display:none}section.view.on{display:block}
+.paper{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px 18px 44px;position:relative;
+ background-image:linear-gradient(90deg,transparent 30px,var(--margin) 30px,var(--margin) 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-attachment:local}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.burgerbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.burger{width:100%;max-width:340px}
+.burger g{cursor:pointer}.burger g:focus{outline:none}.burger g:focus-visible path,.burger g:focus-visible rect{stroke:var(--blue);stroke-width:4}
+.burger text{font:600 15px Fredoka,sans-serif;fill:#1c2541;pointer-events:none}
+.part{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--paper);scroll-margin-top:80px}
+.part.hi{border-color:var(--pencil);box-shadow:0 0 0 3px var(--pencil)}
+.part .tag{display:inline-block;font:600 13px Fredoka,sans-serif;padding:2px 10px;border-radius:999px;background:var(--band);color:var(--soft);margin-bottom:6px}
+.part p{margin:.2em 0}
+.say{font-style:italic;color:var(--soft)}
+.bonus{border-left:5px solid var(--pencil);padding:10px 14px;background:var(--band);border-radius:0 12px 12px 0;margin-top:14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.vid{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.vid .scr{aspect-ratio:16/9;background:linear-gradient(135deg,#2f6fd6,#1c2541);display:grid;place-items:center;text-decoration:none}
+.vid .scr span{width:64px;height:44px;border-radius:12px;background:#ff3b3b;display:grid;place-items:center}
+.vid .scr span::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.vid .body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vid .ep{font-size:13px;color:var(--soft)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:auto}
+.chk input{width:22px;height:22px}
+.chans{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chans a{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;background:var(--paper)}
+.ex p{margin:0 0 32px;line-height:32px;position:relative}
+.ex .lbl{display:inline;font:600 12px Fredoka,sans-serif;background:var(--pencil);color:#1c2541;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.ex h3{line-height:32px;margin:0 0 0;text-align:center}
+.field{margin-bottom:18px}
+.field label{display:block;font:600 17px Fredoka,sans-serif}
+.field .hint{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.starters button{border:1.5px dashed var(--soft);background:none;color:var(--ink);border-radius:999px;padding:4px 10px;font:15px "Atkinson Hyperlegible",sans-serif;min-height:36px;cursor:pointer}
+textarea,input[type=text]{width:100%;font:17px/32px "Atkinson Hyperlegible",sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--paper)}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+textarea.ruled{background:transparent;border:0;border-radius:0;padding:0;resize:vertical;line-height:32px}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:48px;font:600 17px Fredoka,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.y{background:var(--pencil);color:#1c2541}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--soft);font-size:15px;margin:8px 0}
+.banner{border:2px solid var(--pencil);background:var(--band);border-radius:14px;padding:12px 14px;margin:12px 0}
+.selfchk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.selfchk li{display:flex;gap:10px;align-items:flex-start}.selfchk input{width:22px;height:22px;margin-top:3px;flex:none}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:10px 0 18px}
+.big{font:600 clamp(48px,9vw,76px)/1 Fredoka,sans-serif}
+.big small{font-size:.4em;color:var(--soft)}
+.badge{display:inline-block;background:var(--pencil);color:#1c2541;font:600 18px Fredoka,sans-serif;padding:4px 14px;border-radius:999px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px Fredoka,sans-serif;color:var(--soft)}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden;width:120px;margin-top:4px}.meter i{display:block;height:100%;background:var(--pencil)}
+.marked{white-space:pre-wrap;line-height:32px}
+mark{background:var(--mark);color:inherit;border-bottom:3px solid var(--bad);border-radius:3px;padding:0 2px}
+mark sup{font:700 11px Fredoka,sans-serif;color:var(--bad);margin-left:2px}
+mark.fixed{border-bottom-color:var(--good);background:none}
+.err{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--paper)}
+.err.done{opacity:.6}
+.err .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.err .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bad);color:#fff;font:600 13px Fredoka,sans-serif}
+.err .typ{font:600 13px Fredoka,sans-serif;background:var(--band);padding:2px 10px;border-radius:999px}
+.err .std{font-size:13px;color:var(--soft)}
+.old{text-decoration:line-through;color:var(--bad)}.new{color:var(--good);font-weight:700}
+.glow li::marker{content:"★ ";color:var(--pencil-d)}
+.notes{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.nlist button{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:10px 12px;min-height:44px;cursor:pointer;font:16px "Atkinson Hyperlegible",sans-serif}
+.nlist button[aria-current=true]{border-color:var(--pencil);box-shadow:0 0 0 2px var(--pencil)}
+.nlist small{display:block;color:var(--soft);font-size:13px}
+.status{font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);font-style:italic}
+.stdtab td:first-child{white-space:nowrap;font-weight:700}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--pencil);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--paper)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}.kpi{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--paper)}.kpi b{display:block;font:600 30px Fredoka,sans-serif}.kpi span{font-size:14px;color:var(--soft)}
+.hbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.hbar .tr{height:16px;background:var(--line);border-radius:8px;overflow:hidden}.hbar .tr i{display:block;height:100%;background:var(--blue)}.hbar.need .tr i{background:var(--bad)}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.grp{border:2px solid var(--pencil);border-radius:16px;padding:12px 14px;background:var(--paper)}.grp h3{margin:0 0 4px}.grp ul{margin:6px 0 0;padding-left:20px}
+.sc{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;font:600 13px Fredoka,sans-serif;background:var(--line)}.sc.l1,.sc.l2{background:#ffd4d4;color:#7a1d1d}.sc.l4{background:#cdeedd;color:#14502f}
+details.stu summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.code{width:100%;font:13px/1.4 ui-monospace,monospace;min-height:80px}
+@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.grid2,.burgerbox,.notes{grid-template-columns:minmax(0,1fr)}.burger{max-width:300px;margin:0 auto;display:block}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.pencil{display:none}.paper{padding-left:40px}.score{grid-template-columns:minmax(0,1fr)}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Writing My First Essay</h1>
+   <p class="sub">Learn the parts, watch a lesson, plan, write, and get your essay checked. Made for 4th and 5th grade writers in North Carolina.</p>
+   <div class="pick">
+    <div><span class="seglab">Grade</span><span class="seg" id="gradeSeg"><button data-v="4">4th</button><button data-v="5">5th</button></span></div>
+    <div><span class="seglab">Essay</span><span class="seg" id="typeSeg"><button data-v="opinion">Opinion</button><button data-v="informative">Informative</button><button data-v="narrative">Narrative</button></span></div>
+   </div>
+  </div>
+  <svg class="pencil" viewBox="0 0 150 150" aria-hidden="true">
+   <g transform="rotate(-35 75 75)">
+    <rect x="20" y="62" width="88" height="26" rx="3" fill="#ffc533"/><rect x="20" y="62" width="88" height="8" fill="#ffd875"/><rect x="20" y="80" width="88" height="8" fill="#e0a412"/>
+    <rect x="6" y="62" width="16" height="26" rx="3" fill="#ef8a8a"/><rect x="20" y="62" width="6" height="26" fill="#b9c2d0"/>
+    <path d="M108 62 L134 75 L108 88Z" fill="#f2d3a6"/><path d="M127 71.5 L134 75 L127 78.5Z" fill="#1c2541"/>
+   </g>
+  </svg>
+ </div>
+</header>
+<nav class="tabs" aria-label="Steps"><div class="wrap" id="tabs"></div></nav>
+
+<main>
+<section class="view band" id="v-parts"><div class="wrap">
+ <h2 id="partsTitle">The parts of an essay</h2>
+ <p class="sub">An essay is like a hamburger. Tap a layer to learn about it.</p>
+ <div class="burgerbox"><svg class="burger" id="burger" viewBox="0 0 340 380" role="img" aria-label="Essay hamburger diagram"></svg><div id="parts"></div></div>
+</div></section>
+
+<section class="view band" id="v-videos"><div class="wrap">
+ <h2 id="vidTitle">Watch a lesson</h2>
+ <p class="sub">Each video opens on YouTube in a new tab. Check the box when you finish one.</p>
+ <div class="vids" id="vids"></div>
+ <h3 style="margin-top:28px">More writing lessons on YouTube</h3>
+ <p class="small">These links search only for kids' writing lessons from teaching channels.</p>
+ <div class="chans" id="chans"></div>
+</div></section>
+
+<section class="view band" id="v-example"><div class="wrap">
+ <h2 id="exTitle">Example essay</h2>
+ <p class="sub">The yellow labels show each part. This is a sample written for this app.</p>
+ <div class="paper ex" id="example"></div>
+</div></section>
+
+<section class="view band" id="v-plan"><div class="wrap">
+ <h2 id="planTitle">Plan with the template</h2>
+ <p class="sub">Fill in each box. Tap a sentence starter to use it. When you are done, build your essay.</p>
+ <div id="plan"></div>
+ <div class="row"><button class="btn y" id="buildBtn">Build my essay</button><span class="status" id="buildMsg"></span></div>
+</div></section>
+
+<section class="view band" id="v-write"><div class="wrap">
+ <h2>Write my essay</h2>
+ <div class="grid2" style="margin-bottom:12px">
+  <div class="field"><label for="sName">My name</label><input type="text" id="sName" autocomplete="off"></div>
+  <div class="field"><label for="eTitle">Essay title</label><input type="text" id="eTitle" autocomplete="off"></div>
+ </div>
+ <div class="field"><label for="ePrompt">The assignment (what my teacher asked)</label><input type="text" id="ePrompt" autocomplete="off" placeholder="Example: Should kids have homework? Give your opinion."></div>
+ <div id="replaceBox"></div>
+ <div class="paper"><textarea class="ruled" id="essay" rows="16" aria-label="My essay" placeholder="Start writing here. Press Enter twice to start a new paragraph."></textarea></div>
+ <div class="meta"><span id="wc">0 words</span><span id="pc">0 paragraphs</span><span id="saveStat" class="status"></span></div>
+ <h3>Before you turn it in</h3>
+ <ul class="selfchk" id="selfchk"></ul>
+ <div class="row" style="margin-top:16px"><button class="btn y" id="gradeBtn">Check and grade my essay</button><span class="status" id="gradeMsg" role="status"></span></div>
+ <div id="result" style="margin-top:24px"></div>
+</div></section>
+
+<section class="view band" id="v-notes"><div class="wrap">
+ <h2>My notes</h2>
+ <p class="sub">Write down ideas, facts, and new words. Your notes are saved for next time.</p>
+ <div class="notes">
+  <div><button class="btn y" id="newNote" style="width:100%;margin-bottom:10px">New note</button><ul class="nlist" id="nlist"></ul></div>
+  <div id="noteEd"></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-teacher"><div class="wrap">
+ <h2>Teacher dashboard</h2>
+ <p class="sub">Each student's newest turned-in essay. Only you and editors of this page can see this. <span id="dStat" class="status"></span></p>
+ <div class="row" style="margin-bottom:14px"><label class="seglab" for="fGrade">Grade</label><select id="fGrade" class="btn ghost"><option value="">All</option><option value="4">4th</option><option value="5">5th</option></select>
+  <label class="seglab" for="fType">Essay</label><select id="fType" class="btn ghost"><option value="">All</option><option value="opinion">Opinion</option><option value="informative">Informative</option><option value="narrative">Narrative</option></select>
+  <button class="btn ghost" id="demoBtn">Preview with a sample class</button></div>
+ <div id="dash"></div>
+ <details class="card" style="margin-top:22px"><summary><b>Add a result from a code</b> (for students who could not turn in online)</summary>
+  <p class="small">A student can press "Copy turn-in code" on their results and send it to you. Paste one or more codes here.</p>
+  <textarea id="codeIn" class="code"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="codeAdd">Add results</button><span class="status" id="codeMsg"></span></div></details>
+</div></section>
+<section class="view band" id="v-for-grownups"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <p class="sub" id="stdIntro"></p>
+ <table class="stack stdtab"><thead><tr><th>Standard</th><th>What students do</th><th>Where in this app</th></tr></thead><tbody id="stdBody"></tbody></table>
+ <div class="bonus"><b>About the standards.</b> North Carolina's State Board adopted the 2026 ELA Standard Course of Study on January 8, 2026. Schools keep using the 2017 standards through the 2026–27 school year and switch to the 2026 standards in 2027–28. This app lists both sets of codes. Sources: <a href="https://www.dpi.nc.gov/documents/publications/catalog/en100-k-12-english-language-arts-standard-course-study/open">NC DPI 2026 ELA SCOS</a>, <a href="https://content.govdelivery.com/accounts/NCSBE/bulletins/4034d0c">NC DPI implementation update</a>.</div>
+ <h3 style="margin-top:24px">How grading works</h3>
+ <p>When a student presses <b>Check and grade</b>, Claude scores the essay on five rubric rows (1 to 4 points each, 20 total) for the chosen grade and essay type, lists mistakes with kid-friendly explanations tied to the conventions standards, and writes a corrected version. If Claude is not available, a simpler built-in checker looks for common spelling, capital letter, and punctuation mistakes. AI grading is a helper, not a final grade: please read the essay too.</p>
+ <p>Notes, plans and drafts save to the student's own signed-in account (private to them) and to this browser.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES={opinion:'Opinion',informative:'Informative',narrative:'Narrative'};
+let TABS=[['parts','Essay parts'],['videos','Videos'],['example','Example'],['plan','Template'],['write','Write & grade'],['notes','Notes'],['for-grownups','Grown-ups']];
+
+/* ---------- content ---------- */
+const PARTS={
+opinion:[
+ {id:'hook',layer:0,name:'Hook',what:'The very first sentence. It grabs your reader, like a fishing hook catches a fish. Ask a question or share a fun fact.',ex:'Have you ever eaten a carrot you grew all by yourself?'},
+ {id:'claim',layer:0,name:'Opinion sentence',what:'Tell what YOU think. Use words like "I think," "I believe," or "should."',ex:'I believe every school should have a garden.'},
+ {id:'reasons',layer:1,name:'Reasons',what:'Tell WHY you think that. Give 2 or 3 reasons. Each reason gets its own paragraph.',ex:'First, a garden helps kids learn about science.'},
+ {id:'evidence',layer:1,name:'Proof (evidence)',what:'Show that your reason is true. Give a fact, an example, or something that happened.',ex:'For example, my class watched bean seeds sprout in just five days.'},
+ {id:'link',layer:2,name:'Linking words',what:'Little words that glue your ideas together, like the sauce in a burger.',ex:'First, Also, Another reason, For example, Because, Finally'},
+ {id:'concl',layer:3,name:'Conclusion',what:'The ending. Say your opinion again in new words. Leave your reader with one last thought.',ex:'A garden makes school healthier and more fun, so let\'s start digging!'}],
+informative:[
+ {id:'hook',layer:0,name:'Hook',what:'The first sentence. It makes your reader curious. Ask a question or share a cool fact.',ex:'Did you know a honeybee visits up to 100 flowers on one trip?'},
+ {id:'topic',layer:0,name:'Topic sentence',what:'Tell what your essay will teach. Name the big topic and the parts you will explain.',ex:'Honeybees are busy insects that live together, make honey, and help plants grow.'},
+ {id:'main',layer:1,name:'Main ideas',what:'Split your topic into 2 or 3 smaller parts. Each part gets its own paragraph.',ex:'Paragraph 1: how bees live. Paragraph 2: making honey.'},
+ {id:'facts',layer:1,name:'Facts and details',what:'True information that teaches. Use facts, numbers, examples, and what words mean.',ex:'A hive can hold more than 20,000 bees.'},
+ {id:'words',layer:2,name:'Topic words and linking words',what:'Topic words are special words about your subject, like "pollen." Explain them. Linking words connect ideas: Also, In addition, For instance.',ex:'Nectar, which is a sweet juice inside flowers, becomes honey.'},
+ {id:'concl',layer:3,name:'Conclusion',what:'The ending. Remind the reader what they learned and why it matters.',ex:'Next time you see a bee, remember how hard it works for us.'}],
+narrative:[
+ {id:'hook',layer:0,name:'Hook beginning',what:'Jump right into the story. Start with action, a sound, or someone talking.',ex:'"Jump, Maya!" my brother yelled from the pool.'},
+ {id:'setting',layer:0,name:'Characters and setting',what:'Tell WHO is in the story, WHERE it happens, and WHEN.',ex:'It was the first hot Saturday of summer at the town pool.'},
+ {id:'events',layer:1,name:'Events in order',what:'Tell what happened first, next, and last. Each big part gets its own paragraph.',ex:'First I climbed the ladder. Then I looked down.'},
+ {id:'details',layer:1,name:'Show, don\'t tell',what:'Use your 5 senses (see, hear, smell, taste, touch), feelings, and people talking (dialogue) so the reader can picture it.',ex:'My knees shook, and the board felt rough under my toes.'},
+ {id:'trans',layer:2,name:'Time words',what:'Words that show when things happen: First, Next, Then, After that, Suddenly, Finally.',ex:'Suddenly, I heard a loud splash.'},
+ {id:'concl',layer:3,name:'Ending',what:'Tell how the story worked out and how you felt or what you learned.',ex:'Now I know that being brave means doing it even when you\'re scared.'}]};
+const LAYERS={opinion:['Introduction','Reasons + proof','Linking words','Conclusion'],informative:['Introduction','Main ideas + facts','Linking words','Conclusion'],narrative:['Beginning','Middle events','Time words','Ending']};
+const BONUS={
+ '4':{opinion:'4th grade goal: give reasons with facts and details, and link them with words like "for instance" and "in addition."',informative:'4th grade goal: group facts into paragraphs, use topic words, and add definitions, quotes or examples.',narrative:'4th grade goal: use dialogue, describing words, and time words to show the order of events.'},
+ '5':{opinion:'5th grade goal: put your reasons in a smart order, back them with facts from sources, and use linking phrases like "consequently" and "specifically."',informative:'5th grade goal: compare ideas, use exact topic words, and quote from a source. Try linking words like "in contrast" and "especially."',narrative:'5th grade goal: show how time passes, use exact words and sensory details, and try figurative language like "as brave as a lion."'}};
+
+const VIDEOS={
+ opinion:[
+  {id:'KEK2oGBSsHk',t:'Opinion Writing for Kids',d:'What opinion writing is and how it works.'},
+  {id:'EwlYUBmoe8U',t:'How to Write Opinion Essays for Kids, Part 1: Strong vs. Weak Opinions (Grades 3–5)',d:'How to pick an opinion you can really support.'},
+  {id:'UCJu8TWGnfg',t:'Stating Your Opinion: How to Write an Opinion Statement',d:'Writing a clear opinion sentence.'}],
+ informative:[
+  {id:'6TMVc9uGr3k',t:'Informational Writing for Kids, Episode 1: What Is It?',d:'What informative writing is.'},
+  {id:'ehzBzAo3h44',t:'Informational Writing for Kids, Episode 3: Making a Plan',d:'Planning your main ideas.'},
+  {id:'bR4KYSkkQ4Y',t:'Informational Writing for Kids, Episode 4: Introduction',d:'Writing a hook and topic sentence.'},
+  {id:'m0y_HvsIP_s',t:'Informational Writing for Kids, Episode 5: Writing a Draft',d:'Turning the plan into paragraphs.'},
+  {id:'2SMO0YBDSCM',t:'Informational Writing for Kids, Episode 11: Editing and Revising',d:'Fixing and improving your draft.'}],
+ narrative:[
+  {id:'AxInWagSaA0',t:'Writing a Personal Narrative, Episode 1: Brainstorming a Story',d:'Finding a true story to tell.'},
+  {id:'nBQ8dU0KPtg',t:'Writing a Personal Narrative, Episode 2: Making a Plan',d:'Beginning, middle and end.'},
+  {id:'M2H29fRVqf8',t:'Writing a Personal Narrative, Episode 3: Writing an Introduction',d:'Hooking your reader.'},
+  {id:'GJMQWNd1TT8',t:'Writing a Personal Narrative, Episode 5: Writing a Closing',d:'Ending your story well.'},
+  {id:'HLcjb0t6SRI',t:'Writing a Personal Narrative, Episode 6: Revising',d:'Making your story even better.'}]};
+const CHANNELS=[['Teaching Without Frills: writing for kids','Teaching Without Frills writing for kids'],['Opinion writing for kids','opinion writing for kids lesson grade 4'],['Informational writing for kids','informational writing for kids lesson'],['Personal narrative for kids','personal narrative writing for kids lesson'],['Grammar for kids','grammar lesson for kids grade 4'],['Punctuation for kids','punctuation lesson for kids']];
+
+const EXAMPLES={
+ opinion:{title:'Every School Should Have a Garden',p:[
+  [['Hook','Have you ever eaten a carrot you grew all by yourself? '],['Opinion','I believe every school should have a garden because it helps kids learn, eat healthier, and work together.']],
+  [['Reason 1','First, a garden helps kids learn about science. '],['Proof','For example, my class planted bean seeds and watched them sprout in just five days. We measured the plants every week and wrote down how much they grew. Learning by doing is more fun than only reading about plants in a book.']],
+  [['Reason 2','Another reason is that a garden helps kids eat healthier. '],['Proof','When students grow their own lettuce and tomatoes, they are more excited to taste them. My friend Jada never liked salad, but she ate a whole bowl of the lettuce she grew!']],
+  [['Reason 3','Finally, a garden teaches teamwork. '],['Proof','Someone has to water, someone has to pull weeds, and someone has to keep the bugs away. In addition, everyone has to make a schedule and share the work.']],
+  [['Conclusion','In conclusion, a school garden helps kids learn, eat well, and work as a team. Let\'s grab some shovels and start digging!']]]},
+ informative:{title:'Amazing Honeybees',p:[
+  [['Hook','Did you know that the honey on your toast was made by thousands of tiny workers? '],['Topic sentence','Honeybees are busy insects that live together, make honey, and help plants grow.']],
+  [['Main idea 1','Honeybees live in a big group called a colony. '],['Facts','A colony can have more than 20,000 bees! Each colony has one queen bee, who lays the eggs. Most of the other bees are worker bees. They clean the hive, feed the babies, and gather food.']],
+  [['Main idea 2','Bees also make honey. '],['Facts','Worker bees drink nectar, which is a sweet juice inside flowers. Back at the hive, they put the nectar into wax cells and fan it with their wings until it turns thick and sticky. That is honey!']],
+  [['Main idea 3','In addition, honeybees help plants grow. '],['Facts','When a bee visits a flower, yellow powder called pollen sticks to its fuzzy body. The bee carries the pollen to the next flower. This is called pollination, and it helps plants make fruits and seeds, like apples and pumpkins.']],
+  [['Conclusion','Honeybees are small, but they do big jobs. Next time you see a bee buzzing by, remember how hard it works for all of us.']]]},
+ narrative:{title:'The Highest Board',p:[
+  [['Hook','"Jump, Maya!" my brother Leo yelled from the water. '],['Setting','It was the first hot Saturday of summer, and I was standing at the top of the high diving board at the town pool.']],
+  [['Event 1','I had climbed the ladder slowly, one wet step at a time. '],['Details','When I looked down, the water looked as far away as the bottom of a canyon. My knees shook, and the rough board scratched my toes. I could smell sunscreen and hear kids laughing below.']],
+  [['Event 2','Then I almost turned around. '],['Details','"I can\'t do it," I whispered. A girl behind me said, "You\'ve got this. Just don\'t look down." I took a deep breath and counted, "One, two, three!"']],
+  [['Event 3','Suddenly, I was flying! '],['Details','The air rushed past my ears, and then SPLASH! Cool water wrapped around me. When I popped up, Leo was cheering and clapping.']],
+  [['Ending','After that, I jumped off the high board five more times. Now I know that being brave doesn\'t mean you aren\'t scared. It means you jump anyway.']]]}};
+
+const PLAN={
+ opinion:[
+  {k:'hook',l:'Hook',h:'Ask a question or share a surprising fact.',s:['Have you ever','Imagine','Did you know']},
+  {k:'claim',l:'My opinion',h:'Tell what you think in one sentence.',s:['I believe','I think','In my opinion,']},
+  {k:'r1',l:'Reason 1 and proof',h:'Give your first reason. Then give a fact or example.',s:['First,','One reason is','For example,']},
+  {k:'r2',l:'Reason 2 and proof',h:'Give another reason and proof.',s:['Another reason is','Also,','For instance,']},
+  {k:'r3',l:'Reason 3 and proof (optional)',h:'A third reason makes your essay stronger.',s:['Finally,','In addition,','The most important reason is']},
+  {k:'end',l:'Conclusion',h:'Say your opinion again in new words. End with a strong last thought.',s:['In conclusion,','That is why','As you can see,']}],
+ informative:[
+  {k:'hook',l:'Hook',h:'Ask a question or share a cool fact about your topic.',s:['Did you know','Have you ever wondered','Imagine']},
+  {k:'topic',l:'Topic sentence',h:'Tell what you will teach and the parts you will explain.',s:['There are many interesting facts about','In this essay you will learn']},
+  {k:'m1',l:'Main idea 1 and facts',h:'Your first part. Add facts, numbers, and topic words.',s:['First,','One important fact is','For example,']},
+  {k:'m2',l:'Main idea 2 and facts',h:'Your second part with more facts.',s:['Another','Also,','In addition,']},
+  {k:'m3',l:'Main idea 3 and facts (optional)',h:'A third part, if you have one.',s:['Finally,','Another interesting fact is','For instance,']},
+  {k:'end',l:'Conclusion',h:'Remind the reader what they learned and why it matters.',s:['Now you know','As you can see,','In conclusion,']}],
+ narrative:[
+  {k:'hook',l:'Hook beginning',h:'Start with action, a sound, or someone talking.',s:['"','Boom!','I couldn\'t believe']},
+  {k:'setting',l:'Who, where, and when',h:'Tell who is there, where you are, and when it happened.',s:['It was','One day,','Last summer,']},
+  {k:'e1',l:'First thing that happened',h:'Add details. What did you see, hear, or feel?',s:['First,','At first,','I remember']},
+  {k:'e2',l:'Next thing (the problem)',h:'What went wrong or what was hard? Add dialogue.',s:['Then','Next,','All of a sudden,']},
+  {k:'e3',l:'Biggest moment',h:'The most exciting part. Slow it down with details.',s:['Suddenly,','Just then,','Finally,']},
+  {k:'end',l:'Ending',h:'How did it work out? How did you feel or what did you learn?',s:['After that,','In the end,','Now I know']}]};
+
+const RUBRIC=[
+ {k:'focus',n:'Focus',d:{opinion:'Has one clear opinion and sticks to it.',informative:'Has one clear topic and sticks to it.',narrative:'Tells one clear story about one event.'},lv:['Not clear yet','Somewhat clear; wanders off','Clear and mostly on track','Very clear the whole way']},
+ {k:'organization',n:'Organization',d:{opinion:'Intro, reason paragraphs, conclusion, linking words.',informative:'Intro, grouped paragraphs, conclusion, linking words.',narrative:'Beginning, events in order, ending, time words.'},lv:['Hard to follow','A part is missing or out of order','Has all the parts','All parts are strong and flow well']},
+ {k:'evidence',n:{opinion:'Reasons and proof',informative:'Facts and details',narrative:'Details and description'},d:{opinion:'Reasons are backed by facts and examples.',informative:'Facts, definitions, examples and topic words.',narrative:'Dialogue, senses and feelings show what happened.'},lv:['Little or none','A little','Good, could add more','Strong and plenty']},
+ {k:'language',n:'Word choice',d:{opinion:'Exact words and different kinds of sentences.',informative:'Exact words and different kinds of sentences.',narrative:'Exact, lively words and different kinds of sentences.'},lv:['Words make it hard to understand','Plain or repeated words','Good words, some variety','Lively, exact words']},
+ {k:'conventions',n:'Grammar and spelling',d:{opinion:'Capitals, punctuation, spelling, grammar.',informative:'Capitals, punctuation, spelling, grammar.',narrative:'Capitals, punctuation, spelling, grammar.'},lv:['Mistakes make it very hard to read','Many mistakes','Some mistakes, easy to read','Few or no mistakes']}];
+
+const CONV={'4':'Grade 4 conventions (NC 2017 L.4.1–L.4.2; 2026 4.CW.2–4.CW.4): capitalize first words, names, titles, proper adjectives and abbreviations; end marks; commas before "and/but/so" in compound sentences, in a series, after "yes/no" and when talking to someone by name; quotation marks and commas for dialogue; relative pronouns (who, whose, whom, which, that); progressive verb tenses; helping verbs can, may, must; adjective order; complete sentences (fix fragments and run-ons); commonly confused words (to/too/two, there/their/they\'re, your/you\'re); grade-level spelling.',
+ '5':'Grade 5 conventions (NC 2017 L.5.1–L.5.2; 2026 5.CW.2–5.CW.4): everything from grade 4, plus perfect verb tenses (had/have/will have walked); keeping verb tense consistent; correlative conjunctions (either/or, neither/nor, not only/but also); indefinite pronouns agreeing with verbs; comma after an introductory word or phrase; commas to set off yes/no, tag questions and direct address; quotation marks or italics/underline for titles; quotation marks for dialogue and quotes from a text; complete sentences; grade-level spelling.'};
+
+const STDS={
+ '4':[['W.4.1 · 4.CW.7','Write opinion pieces: state an opinion, give reasons backed by facts and details, link ideas with words and phrases, and write a conclusion.','Essay parts, Template, Grading (Opinion)'],
+  ['W.4.2 · 4.CW.8','Write informative texts: introduce a topic, group related information into paragraphs, use facts, definitions, details and topic words, link ideas, and conclude.','Essay parts, Template, Grading (Informative)'],
+  ['W.4.3 · 4.CW.9','Write narratives: set up the situation and characters, use dialogue and description, order events with transition words, use sensory details, and give an ending.','Essay parts, Template, Grading (Narrative)'],
+  ['W.4.4–W.4.5 · 4.CW.6','Plan, draft, revise and edit with support.','Template, Write & grade, corrections'],
+  ['L.4.1 · 4.CW.2, 4.CW.4','Grammar and usage: relative pronouns, progressive tenses, modal verbs, adjective order, complete sentences (fix fragments and run-ons), confused words.','Grammar and spelling rubric row, mistake list'],
+  ['L.4.2 · 4.CW.3','Capitalization, punctuation (commas, quotation marks) and spelling.','Grammar and spelling rubric row, mistake list']],
+ '5':[['W.5.1 · 5.CW.7','Write opinion pieces with logically ordered reasons supported by facts and details, linked with words, phrases and clauses, and a conclusion.','Essay parts, Template, Grading (Opinion)'],
+  ['W.5.2 · 5.CW.8','Write informative texts: focus and group information, develop with facts, definitions, quotations and examples, use precise language and topic words, and conclude.','Essay parts, Template, Grading (Informative)'],
+  ['W.5.3 · 5.CW.9','Write narratives with dialogue, description, pacing, transitions that show time, concrete words, sensory details and figurative language, and a conclusion.','Essay parts, Template, Grading (Narrative)'],
+  ['W.5.4–W.5.5 · 5.CW.6','Plan, draft, revise, rewrite and edit with support.','Template, Write & grade, corrections'],
+  ['L.5.1 · 5.CW.2, 5.CW.4','Grammar and usage: conjunctions, perfect tenses, consistent verb tense, correlative conjunctions, complete sentences.','Grammar and spelling rubric row, mistake list'],
+  ['L.5.2 · 5.CW.3','Commas after introductory elements and for direct address and tag questions, titles, quotation marks, and spelling.','Grammar and spelling rubric row, mistake list']]};
+
+/* ---------- state ---------- */
+const KEY='wmfe-state-v1';
+const blank=()=>({grade:'4',type:'opinion',name:'',title:'',prompt:'',essay:'',plan:{opinion:{},informative:{},narrative:{}},watched:{},notes:[],noteSel:null,last:null,savedAt:0});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+let db=null,uid=null,dbRef=null,dbBusy=Promise.resolve(),lastWritten='',dbTimer=null;
+function setStat(t){const el=$('#saveStat');if(el)el.textContent=t}
+function save(){
+ S.savedAt=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ setStat(dbRef?'Saving…':'Saved on this device');
+ clearTimeout(dbTimer);
+ dbTimer=setTimeout(()=>{
+  if(!dbRef){setStat('Saved on this device');return}
+  const body=JSON.stringify(S);if(body===lastWritten){setStat('Saved');return}
+  dbBusy=dbBusy.then(()=>dbRef.set(JSON.parse(body))).then(()=>{lastWritten=body;setStat('Saved to your account')}).catch(e=>{setStat('Saved on this device');if(e&&e.code==='invalid_argument')dbRef=null});
+ },1200);
+}
+
+/* ---------- tabs / routing ---------- */
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([h,l],i)=>`<a href="#${h}" data-h="${h}"><span class="n">${i+1}</span>${l}</a>`).join('');}
+renderTabs();
+function route(){
+ let h=location.hash.slice(1);if(!TABS.some(t=>t[0]===h))h='parts';
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.h===h?'page':'false'));
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:$('nav.tabs').offsetTop})});
+
+/* ---------- pickers ---------- */
+function syncSeg(){
+ document.querySelectorAll('#gradeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.grade));
+ document.querySelectorAll('#typeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.type));
+}
+$('#gradeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.grade=b.dataset.v;save();renderAll()});
+$('#typeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.type=b.dataset.v;save();renderAll()});
+
+/* ---------- parts + burger ---------- */
+function renderParts(){
+ const T=S.type,L=LAYERS[T];
+ $('#partsTitle').textContent=`The parts of ${T==='informative'?'an':'a'} ${TYPES[T].toLowerCase()} essay`;
+ const lay=[
+  {y:20,h:78,svg:'<path d="M30 98 Q30 20 170 20 Q310 20 310 98Z" fill="#f0b45a" stroke="#c98a2e" stroke-width="2"/><ellipse cx="120" cy="52" rx="7" ry="4" fill="#fff4d8"/><ellipse cx="170" cy="40" rx="7" ry="4" fill="#fff4d8"/><ellipse cx="220" cy="56" rx="7" ry="4" fill="#fff4d8"/>',ty:80},
+  {y:104,h:120,svg:'<path d="M22 112 Q60 100 100 112 T180 112 T260 112 T318 112 L318 132 L22 132Z" fill="#7cc46b"/><rect x="26" y="136" width="288" height="40" rx="10" fill="#8a4a2b"/><path d="M30 182 L310 182 L296 214 L44 214Z" fill="#ffcf3d"/>',ty:162},
+  {y:226,h:30,svg:'<rect x="34" y="226" width="272" height="22" rx="11" fill="#e2453b"/>',ty:242},
+  {y:256,h:80,svg:'<path d="M30 258 L310 258 Q310 336 170 336 Q30 336 30 258Z" fill="#e9a54d" stroke="#c98a2e" stroke-width="2"/>',ty:302}];
+ $('#burger').innerHTML=lay.map((l,i)=>`<g tabindex="0" role="button" data-layer="${i}" aria-label="${esc(L[i])}">${l.svg}<text x="170" y="${l.ty}" text-anchor="middle" ${i===1?'fill="#fff" style="fill:#fff"':''}>${esc(L[i])}</text></g>`).join('')+'<text x="170" y="366" text-anchor="middle" style="fill:var(--soft);font-size:13px">Tap a layer</text>';
+ $('#parts').innerHTML=PARTS[T].map(p=>`<div class="part" id="p-${p.id}" data-layer="${p.layer}"><span class="tag">${esc(L[p.layer])}</span><h3>${esc(p.name)}</h3><p>${esc(p.what)}</p><p class="say">Example: ${esc(p.ex)}</p></div>`).join('')+`<div class="bonus">${esc(BONUS[S.grade][T])}</div>`;
+}
+function hiLayer(i){
+ const cards=[...document.querySelectorAll('#parts .part')];cards.forEach(c=>c.classList.toggle('hi',c.dataset.layer===String(i)));
+ const f=cards.find(c=>c.dataset.layer===String(i));if(f)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+$('#burger').addEventListener('click',e=>{const g=e.target.closest('g[data-layer]');if(g)hiLayer(g.dataset.layer)});
+$('#burger').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('g[data-layer]');if(g){e.preventDefault();hiLayer(g.dataset.layer)}}});
+
+/* ---------- videos ---------- */
+function renderVideos(){
+ const T=S.type;$('#vidTitle').textContent=`Watch a lesson: ${TYPES[T]} writing`;
+ $('#vids').innerHTML=VIDEOS[T].map(v=>{const u='https://www.youtube.com/watch?v='+v.id;return `<div class="vid"><a class="scr" href="${u}" target="_blank" rel="noopener" aria-label="Watch ${esc(v.t)} on YouTube"><span></span></a><div class="body"><a href="${u}" target="_blank" rel="noopener"><b>${esc(v.t)}</b></a><span class="ep">${esc(v.d)}</span><label class="chk"><input type="checkbox" data-w="${v.id}" ${S.watched[v.id]?'checked':''}>I watched it</label></div></div>`}).join('');
+ $('#chans').innerHTML=CHANNELS.map(([l,q])=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
+}
+$('#vids').addEventListener('change',e=>{const c=e.target.closest('[data-w]');if(!c)return;S.watched[c.dataset.w]=c.checked;save()});
+
+/* ---------- example ---------- */
+function renderExample(){
+ const E=EXAMPLES[S.type];$('#exTitle').textContent=`Example ${TYPES[S.type].toLowerCase()} essay`;
+ $('#example').innerHTML=`<h3>${esc(E.title)}</h3><p style="margin:0 0 32px"></p>`+E.p.map(par=>'<p>'+par.map(([l,t])=>`<span class="lbl">${esc(l)}</span>${esc(t)}`).join('')+'</p>').join('');
+}
+
+/* ---------- plan ---------- */
+function renderPlan(){
+ const T=S.type,P=S.plan[T]||(S.plan[T]={});$('#planTitle').textContent=`Plan your ${TYPES[T].toLowerCase()} essay`;
+ $('#plan').innerHTML=PLAN[T].map(f=>`<div class="field"><label for="pl-${f.k}">${esc(f.l)}</label><div class="hint">${esc(f.h)}</div><div class="starters">${f.s.map(s=>`<button type="button" data-k="${f.k}" data-s="${esc(s)}">${esc(s)}…</button>`).join('')}</div><textarea id="pl-${f.k}" data-k="${f.k}" rows="3">${esc(P[f.k]||'')}</textarea></div>`).join('');
+ $('#buildMsg').textContent='';
+}
+$('#plan').addEventListener('input',e=>{const t=e.target.closest('textarea[data-k]');if(!t)return;S.plan[S.type][t.dataset.k]=t.value;save()});
+$('#plan').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const t=$('#pl-'+b.dataset.k);t.value=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+b.dataset.s+' ';t.focus();S.plan[S.type][b.dataset.k]=t.value;save()});
+function planText(){
+ const P=S.plan[S.type]||{},g=k=>(P[k]||'').trim();const T=S.type;
+ const intro=[g('hook'),g(T==='opinion'?'claim':T==='informative'?'topic':'setting')].filter(Boolean).join(' ');
+ const body=(T==='opinion'?['r1','r2','r3']:T==='informative'?['m1','m2','m3']:['e1','e2','e3']).map(g).filter(Boolean);
+ return [intro,...body,g('end')].filter(Boolean).join('\n\n');
+}
+$('#buildBtn').addEventListener('click',()=>{
+ const t=planText();if(!t){$('#buildMsg').textContent='Fill in at least one box first.';return}
+ if(!S.essay.trim()){S.essay=t;save();renderWrite();location.hash='write';return}
+ $('#replaceBox').innerHTML=`<div class="banner"><p style="margin:0 0 8px">Your essay page already has writing. What should we do?</p><div class="row"><button class="btn y" data-r="replace">Replace it with my plan</button><button class="btn ghost" data-r="add">Add my plan to the end</button><button class="btn ghost" data-r="no">Keep what I have</button></div></div>`;
+ location.hash='write';
+});
+$('#replaceBox').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const t=planText();
+ if(b.dataset.r==='replace')S.essay=t;else if(b.dataset.r==='add')S.essay=S.essay.replace(/\s+$/,'')+'\n\n'+t;
+ $('#replaceBox').innerHTML='';save();renderWrite()});
+
+/* ---------- write ---------- */
+const SELF={opinion:['My first sentence is a hook.','I clearly tell my opinion.','I give at least 2 reasons with proof.','I use linking words (first, also, for example).','My conclusion says my opinion again.','I checked capitals, end marks, and spelling.'],
+ informative:['My first sentence is a hook.','I tell my topic clearly.','Each paragraph has one main idea with facts.','I explain my topic words.','My conclusion sums up what we learned.','I checked capitals, end marks, and spelling.'],
+ narrative:['My beginning grabs the reader.','I tell who, where, and when.','My events are in order with time words.','I use dialogue and my 5 senses.','My ending tells how I felt or what I learned.','I checked capitals, quotation marks, and spelling.']};
+function counts(){const t=S.essay.trim();const w=t?t.split(/\s+/).length:0;const p=t?t.split(/\n\s*\n/).filter(x=>x.trim()).length:0;$('#wc').textContent=w+' words';$('#pc').textContent=p+(p===1?' paragraph':' paragraphs');return {w,p}}
+function renderWrite(){
+ $('#sName').value=S.name;$('#eTitle').value=S.title;$('#ePrompt').value=S.prompt;$('#essay').value=S.essay;counts();
+ $('#selfchk').innerHTML=SELF[S.type].map((s,i)=>`<li><input type="checkbox" id="sc${i}"><label for="sc${i}">${esc(s)}</label></li>`).join('');
+ renderResult();
+}
+[['#sName','name'],['#eTitle','title'],['#ePrompt','prompt'],['#essay','essay']].forEach(([s,k])=>$(s).addEventListener('input',e=>{S[k]=e.target.value;if(k==='essay')counts();save()}));
+
+/* ---------- grading ---------- */
+const MISS={alot:'a lot',becuase:'because',becasue:'because',beacuse:'because',cuz:'because',beleive:'believe',belive:'believe',freind:'friend',freinds:'friends',definately:'definitely',untill:'until',wich:'which',thier:'their',realy:'really',wierd:'weird',dont:"don't",cant:"can't",didnt:"didn't",doesnt:"doesn't",isnt:"isn't",wasnt:"wasn't",im:"I'm",ive:"I've",gonna:'going to',wanna:'want to',gotta:'have to',becuz:'because',tommorow:'tomorrow',tomorow:'tomorrow',alright:'all right',favrite:'favorite',favorit:'favorite',evry:'every',everytime:'every time',thru:'through',tho:'though',probly:'probably',finaly:'finally',suprise:'surprise',suprised:'surprised',excercise:'exercise',diffrent:'different',libary:'library',busness:'business',becomeing:'becoming',writting:'writing',wated:'wanted',whent:'went',wen:'when',hapened:'happened',beautyful:'beautiful',beatiful:'beautiful'};
+function localCheck(text){
+ const errs=[];const add=(o,c,t,x,s)=>{if(errs.length<20&&!errs.some(e=>e.original===o&&e.correction===c))errs.push({original:o,correction:c,type:t,explanation:x,standard:s})};
+ const L=S.grade==='5'?'L.5.2 · 5.CW.3':'L.4.2 · 4.CW.3',G=S.grade==='5'?'L.5.1 · 5.CW.4':'L.4.1 · 4.CW.4';
+ text.replace(/\b[A-Za-z']+\b/g,w=>{const k=w.toLowerCase();if(MISS[k]){let c=MISS[k];if(w[0]===w[0].toUpperCase()&&k!=='im'&&k!=='ive')c=c[0].toUpperCase()+c.slice(1);add(w,c,'Spelling',`"${w}" is spelled "${c}". Tricky words are easier when you practice them!`,L)}return w});
+ (text.match(/(?:^|[^A-Za-z'])i(?:'m|'ve|'ll|'d)?\s+[A-Za-z']+/g)||[]).forEach(m=>{const o=m.replace(/^[^i]*/,'');add(o,'I'+o.slice(1),'Capitalization','When you write about yourself, "I" is always a capital letter.',L)});
+ const sents=text.match(/[^.!?\n]+[.!?"]*/g)||[];
+ sents.forEach(s=>{const t=s.trim();if(!t)return;const m=t.match(/^["“]?([a-z])/);if(m&&!/^["“]?i\b/.test(t)){const fw=t.split(/\s/)[0];add(fw,fw.replace(/[a-z]/,c=>c.toUpperCase()),'Capitalization','Every sentence starts with a capital letter.',L)}
+  const wc=t.split(/\s+/).length;if(wc>35)add(t.split(/\s+/).slice(0,6).join(' '),'(split into two sentences)','Run-on sentence',`This sentence has ${wc} words. Try breaking it into two shorter sentences so it is easier to read.`,G)});
+ text.split(/\n\s*\n/).forEach(p=>{const t=p.trim();if(t&&!/[.!?"”]$/.test(t)){const end=t.split(/\s+/).slice(-3).join(' ');add(end,end+'.','Punctuation','Every sentence needs an end mark: a period, question mark, or exclamation point.',L)}});
+ (text.match(/\b(\w+) \1\b/gi)||[]).forEach(m=>add(m,m.split(' ')[0],'Word choice','Oops, the same word is written twice in a row.',G));
+ [['could of','could have'],['would of','would have'],['should of','should have']].forEach(([a,b])=>{const r=new RegExp('\\b'+a+'\\b','i');const m=text.match(r);if(m)add(m[0],b,'Grammar',`We say "${b}" (it sounds like "${a}" when we talk fast).`,G)});
+ return errs;
+}
+function localScores(text,errs){
+ const {w,p}=counts();const c=x=>Math.max(1,Math.min(4,x));
+ const trans=(text.match(/\b(first|also|another|for example|for instance|in addition|finally|because|next|then|after that|suddenly|in conclusion|however)\b/gi)||[]).length;
+ return {focus:c(w>=80?3:2),organization:c((p>=4?3:p>=3?2:1)+(trans>=4?1:0)),evidence:c(w>=200?3:w>=110?2:1),language:c(trans>=3?3:2),conventions:c(errs.length<=2?4:errs.length<=5?3:errs.length<=9?2:1)};
+}
+let sample=null;
+function buildPrompt(){
+ const T=S.type,R=RUBRIC.map(r=>`- ${r.k} (${typeof r.n==='string'?r.n:r.n[T]}): ${r.d[T]} Levels 1-4: ${r.lv.map((l,i)=>(i+1)+'='+l).join('; ')}`).join('\n');
+ return `You are a kind, encouraging North Carolina ${S.grade==='5'?'5th':'4th'} grade writing teacher. Grade this student's ${TYPES[T].toLowerCase()} essay against the NC ELA writing standards (${STDS[S.grade].slice(0,3).map(s=>s[0]).join(', ')}).
+
+Rubric (score each row 1 to 4, judged for a ${S.grade==='5'?'5th':'4th'} grader, not an adult):
+${R}
+
+${CONV[S.grade]}
+
+Find the student's real mistakes in spelling, capitalization, punctuation, grammar, sentence fragments/run-ons, and confusing word choice. List at most 15, most important first. For each one:
+- "original": copy the mistaken words EXACTLY as they appear in the essay, character for character (2 to 8 words, enough to be unique)
+- "correction": the fixed version of exactly those words
+- "type": one of Spelling, Capitalization, Punctuation, Grammar, Run-on sentence, Fragment, Word choice
+- "explanation": one or two short sentences a 9-year-old understands, explaining the rule. Friendly, never shaming.
+- "standard": the matching code, like "${S.grade==='5'?'L.5.2 · 5.CW.3':'L.4.2 · 4.CW.3'}"
+
+Answer with ONLY a JSON object, no other text:
+{"scores":{"focus":n,"organization":n,"evidence":n,"language":n,"conventions":n},
+"feedback":{"focus":"...","organization":"...","evidence":"...","language":"...","conventions":"..."},
+"glows":["two specific things the writer did well"],
+"grows":["two specific next steps, kid-friendly"],
+"errors":[{"original":"...","correction":"...","type":"...","explanation":"...","standard":"..."}],
+"corrected":"the whole essay with only the mistakes fixed, keeping the student's own words and paragraphs"}
+Each feedback string is one short, kind sentence speaking to the student as "you".
+
+Assignment: ${S.prompt||'(none given)'}
+Title: ${S.title||'(none)'}
+Essay:
+"""
+${S.essay}
+"""`;
+}
+function parseJSON(t){t=String(t||'').replace(/```json|```/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}
+$('#gradeBtn').addEventListener('click',async()=>{
+ const text=S.essay.trim();if(text.split(/\s+/).length<20){$('#gradeMsg').textContent='Write at least a few sentences (20 words or more) first.';return}
+ const btn=$('#gradeBtn');btn.disabled=true;
+ let res=null;
+ if(sample){
+  $('#gradeMsg').innerHTML='<span class="spin"></span>Your teacher helper is reading your essay…';
+  try{
+   const out=await sample(buildPrompt(),{modelTier:'default',cache:false,onText:({text})=>{const n=(String(text).match(/"original"/g)||[]).length;$('#gradeMsg').innerHTML='<span class="spin"></span>Reading carefully…'+(n?` found ${n} thing${n>1?'s':''} to fix so far`:'')}});
+   const j=parseJSON(out.text);
+   if(j&&j.scores){res={mode:'ai',scores:j.scores,feedback:j.feedback||{},glows:j.glows||[],grows:j.grows||[],errors:(j.errors||[]).filter(e=>e&&e.original),corrected:j.corrected||''}}
+  }catch(e){if(e&&e.code==='not_granted')sample=null}
+ }
+ if(!res){const errs=localCheck(S.essay);res={mode:'local',scores:localScores(S.essay,errs),feedback:{},glows:[],grows:['Ask a grown-up to read your essay with you.','Use the checklist above to look for missing parts.'],errors:errs,corrected:''}}
+ for(const k of Object.keys(res.scores)){res.scores[k]=Math.max(1,Math.min(4,Math.round(Number(res.scores[k])||1)))}
+ res.essay=S.essay;res.title=S.title;res.type=S.type;res.grade=S.grade;res.at=Date.now();
+ S.last=res;save();btn.disabled=false;$('#gradeMsg').textContent=res.mode==='ai'?'':'Quick check done. Full grading needs Claude, which is not available right now.';
+ renderResult();$('#result').scrollIntoView({block:'start'});
+});
+function levelName(t){return t>=18?'Star writer':t>=14?'Strong writer':t>=10?'Growing writer':'Getting started'}
+function marked(text,errs){
+ const pos=[];errs.forEach((e,i)=>{let idx=text.indexOf(e.original);while(idx>=0&&pos.some(p=>idx<p.e&&idx+e.original.length>p.s))idx=text.indexOf(e.original,idx+1);if(idx>=0)pos.push({s:idx,e:idx+e.original.length,i})});
+ pos.sort((a,b)=>a.s-b.s);let out='',c=0;pos.forEach(p=>{out+=esc(text.slice(c,p.s))+`<mark class="${errs[p.i].fixed?'fixed':''}">${esc(text.slice(p.s,p.e))}<sup>${p.i+1}</sup></mark>`;c=p.e});return out+esc(text.slice(c));
+}
+function renderResult(){
+ const R=S.last,box=$('#result');if(!R){box.innerHTML='';return}
+ const T=R.type,tot=RUBRIC.reduce((a,r)=>a+(R.scores[r.k]||1),0);
+ const rows=RUBRIC.map(r=>{const v=R.scores[r.k]||1;return `<tr><td><b>${esc(typeof r.n==='string'?r.n:r.n[T])}</b><div class="small">${esc(r.d[T])}</div></td><td><b>${v} / 4</b><div class="meter"><i style="width:${v*25}%"></i></div></td><td>${esc(r.lv[v-1])}${R.feedback[r.k]?'<div class="small">'+esc(R.feedback[r.k])+'</div>':''}</td></tr>`}).join('');
+ const errs=R.errors||[];
+ box.innerHTML=`<div class="paper" style="padding-top:22px">
+ <h2>Your results</h2>
+ ${R.essay!==S.essay?'<p class="small">These results are for an earlier version of your essay. Press Check and grade again to see new ones.</p>':''}
+ <div class="score"><div class="big">${tot}<small> / 20</small></div><div><span class="badge">${levelName(tot)}</span><p class="small" style="margin:6px 0 0">${R.mode==='ai'?'Graded by Claude with the '+(R.grade==='5'?'5th':'4th')+' grade '+TYPES[T].toLowerCase()+' rubric.':'Quick check only (Claude was not available).'}</p></div></div>
+ <table class="stack"><thead><tr><th>Rubric</th><th>Score</th><th>What it means</th></tr></thead><tbody>${rows}</tbody></table>
+ ${R.glows.length?`<h3 style="margin-top:20px">Glows: what you did well</h3><ul class="glow">${R.glows.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul>`:''}
+ ${R.grows.length?`<h3>Grows: try this next</h3><ul>${R.grows.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul>`:''}
+ <h3 style="margin-top:20px">${errs.length?`Mistakes to fix (${errs.length})`:'Mistakes to fix'}</h3>
+ ${errs.length?`<div class="marked">${marked(R.essay,errs)}</div>`:'<p class="empty">No mistakes found. Great job checking your work!</p>'}
+ </div>
+ <div style="margin-top:16px">${errs.map((e,i)=>`<div class="err ${e.fixed?'done':''}"><div class="top"><span class="num">${i+1}</span><span class="typ">${esc(e.type||'Fix')}</span>${e.standard?`<span class="std">${esc(e.standard)}</span>`:''}</div>
+  <div><span class="old">${esc(e.original)}</span> → <span class="new">${esc(e.correction)}</span></div><p style="margin:6px 0">${esc(e.explanation)}</p>
+  ${e.fixed?'<span class="small">Fixed in your essay ✓</span>':(e.correction&&!/^\(/.test(e.correction)?`<button class="btn ghost" data-fix="${i}">Fix it in my essay</button>`:'')}</div>`).join('')}</div>
+ ${R.corrected?`<h3 style="margin-top:20px">Corrected essay</h3><div class="paper"><div class="marked">${esc(R.corrected)}</div></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="useCorr">Use the corrected essay</button></div>`:''}
+ <div class="row" style="margin-top:20px"><button class="btn y" id="pdfBtn">Make a printable PDF</button><button class="btn" id="turnBtn">Turn in to my teacher</button><button class="btn ghost" id="copyBtn">Copy report</button><span class="status" id="pdfMsg" role="status"></span></div>
+ <div id="turnBox"></div>`;
+}
+$('#result').addEventListener('click',async e=>{
+ const f=e.target.closest('[data-fix]');
+ if(f){const er=S.last.errors[+f.dataset.fix];const i=S.essay.indexOf(er.original);if(i>=0){S.essay=S.essay.slice(0,i)+er.correction+S.essay.slice(i+er.original.length);S.last.essay=S.essay}er.fixed=true;$('#essay').value=S.essay;counts();save();renderResult();return}
+ if(e.target.id==='useCorr'){S.essay=S.last.corrected;S.last.errors.forEach(x=>x.fixed=true);S.last.essay=S.essay;$('#essay').value=S.essay;counts();save();renderResult();return}
+ if(e.target.id==='pdfBtn')makePDF();
+ if(e.target.id==='turnBtn')turnIn();
+ if(e.target.id==='codeCopy'){try{await navigator.clipboard.writeText($('#turnCode').value);$('#pdfMsg').textContent='Code copied. Send it to your teacher.'}catch(x){$('#turnCode').select();$('#pdfMsg').textContent='Select the code and copy it.'}}
+ if(e.target.id==='copyBtn'){try{await navigator.clipboard.writeText(reportText());$('#pdfMsg').textContent='Report copied.'}catch(x){$('#pdfMsg').textContent='Copy did not work here.'}}
+});
+
+/* ---------- report / PDF ---------- */
+function reportText(){
+ const R=S.last,T=R.type,tot=RUBRIC.reduce((a,r)=>a+R.scores[r.k],0);
+ return [`${S.title||'My essay'}`,`Name: ${S.name||'________'}   Grade ${R.grade}   ${TYPES[T]} essay   ${new Date(R.at).toLocaleDateString()}`,S.prompt?`Assignment: ${S.prompt}`:'',`Score: ${tot} / 20 (${levelName(tot)})`,
+  ...RUBRIC.map(r=>`  ${typeof r.n==='string'?r.n:r.n[T]}: ${R.scores[r.k]}/4 - ${r.lv[R.scores[r.k]-1]}${R.feedback[r.k]?'. '+R.feedback[r.k]:''}`),'',
+  'My essay:',R.essay,'',...(R.errors.length?['Corrections:',...R.errors.map((e,i)=>`${i+1}. [${e.type}] "${e.original}" -> "${e.correction}". ${e.explanation}`)]:[]),
+  ...(R.glows.length?['','Glows:',...R.glows.map(g=>'* '+g)]:[]),...(R.grows.length?['','Grows:',...R.grows.map(g=>'* '+g)]:[])].filter(x=>x!==null).join('\n');
+}
+function loadJsPDF(){return new Promise((ok,no)=>{if(window.jspdf)return ok(window.jspdf);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf);s.onerror=no;document.head.appendChild(s)})}
+const clean=s=>String(s??'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/·/g,'-').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,'');
+async function makePDF(){
+ const msg=$('#pdfMsg');msg.innerHTML='<span class="spin"></span>Making your PDF…';
+ try{
+  const {jsPDF}=await loadJsPDF();const R=S.last,T=R.type,tot=RUBRIC.reduce((a,r)=>a+R.scores[r.k],0);
+  const d=new jsPDF({unit:'pt',format:'letter'});const W=612,M=54,CW=W-2*M;let y=M;
+  const need=h=>{if(y+h>792-M){d.addPage();y=M}};
+  const text=(t,size=11,style='normal',color=[28,37,65],gap=4)=>{d.setFont('helvetica',style);d.setFontSize(size);d.setTextColor(...color);const lines=d.splitTextToSize(clean(t),CW);lines.forEach(l=>{need(size+gap);d.text(l,M,y+size);y+=size+gap})};
+  d.setFillColor(255,197,51);d.rect(0,0,W,8,'F');
+  text(S.title||'My Essay',22,'bold');y+=2;
+  text(`Name: ${S.name||'____________________'}     Grade ${R.grade}     ${TYPES[T]} essay     ${new Date(R.at).toLocaleDateString()}`,10,'normal',[90,100,128]);
+  if(S.prompt)text('Assignment: '+S.prompt,11,'italic');
+  text(`NC standards: ${STDS[R.grade][['opinion','informative','narrative'].indexOf(T)][0]}, ${STDS[R.grade][4][0]}, ${STDS[R.grade][5][0]}`,9,'normal',[90,100,128]);
+  y+=8;d.setDrawColor(223,229,239);d.line(M,y,W-M,y);y+=12;
+  text(`Score: ${tot} / 20  -  ${levelName(tot)}`,16,'bold');y+=4;
+  RUBRIC.forEach(r=>{const v=R.scores[r.k];need(30);d.setFillColor(223,229,239);d.rect(M,y+3,80,8,'F');d.setFillColor(255,197,51);d.rect(M,y+3,20*v,8,'F');
+   d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(28,37,65);d.text(clean(`${typeof r.n==='string'?r.n:r.n[T]}: ${v}/4`),M+92,y+11);y+=16;
+   text(r.lv[v-1]+(R.feedback[r.k]?'. '+R.feedback[r.k]:''),10,'normal',[90,100,128],3);y+=4});
+  y+=6;text('My essay',14,'bold');y+=2;R.essay.split(/\n\s*\n/).forEach(p=>{text(p.replace(/\n/g,' '),11.5,'normal',[28,37,65],6);y+=6});
+  if(R.errors.length){y+=6;text('Corrections and why',14,'bold');y+=2;R.errors.forEach((e,i)=>{need(40);text(`${i+1}. ${e.type}${e.standard?' ('+e.standard+')':''}`,11,'bold');text(`"${e.original}"  ->  "${e.correction}"`,11,'normal',[29,122,77]);text(e.explanation,10.5,'normal',[90,100,128]);y+=6})}
+  if(R.glows.length){y+=4;text('Glows',14,'bold');R.glows.forEach(g=>text('* '+g,11))}
+  if(R.grows.length){y+=4;text('Grows',14,'bold');R.grows.forEach(g=>text('* '+g,11))}
+  if(R.corrected){d.addPage();y=M;text('Corrected essay',16,'bold');y+=4;R.corrected.split(/\n\s*\n/).forEach(p=>{text(p.replace(/\n/g,' '),11.5,'normal',[28,37,65],6);y+=6})}
+  y+=16;need(40);text('Teacher or parent signature: ______________________________',11);
+  const blob=d.output('blob');const fname=((S.name||'my')+'-'+(S.title||'essay')).replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,60)+'.pdf';
+  const dl=await claude.use('downloads');
+  if(!dl){msg.textContent='Saving files is not available here. Use Copy report instead.';return}
+  try{await dl.save({filename:fname,data:blob})}catch(x){await dl.save({filename:fname,data:new Uint8Array(await blob.arrayBuffer())})}
+  msg.textContent='PDF ready. Open it and print!';
+ }catch(e){msg.textContent='The PDF could not be saved. Try again, or use Copy report.'}
+}
+
+/* ---------- turn in ---------- */
+const CATS=['Spelling','Capitalization','Punctuation','Grammar','Run-on sentence','Fragment','Word choice'];
+function cat(t){t=String(t||'').toLowerCase();return CATS.find(c=>t.includes(c.toLowerCase().split(' ')[0]))||'Grammar'}
+function packet(){const R=S.last;const ec={};CATS.forEach(c=>ec[c]=0);(R.errors||[]).forEach(e=>ec[cat(e.type)]++);
+ return {name:(S.name||'').trim().slice(0,60),grade:R.grade,type:R.type,title:(R.title||'').slice(0,120),at:R.at,mode:R.mode,scores:R.scores,total:RUBRIC.reduce((a,r)=>a+R.scores[r.k],0),ec,
+  errors:(R.errors||[]).slice(0,15).map(e=>({type:cat(e.type),original:String(e.original).slice(0,80),correction:String(e.correction).slice(0,80)})),words:R.essay.trim().split(/\s+/).length}}
+async function turnIn(){
+ const msg=$('#pdfMsg');if(!(S.name||'').trim()){msg.textContent='Type your name at the top of the page first.';$('#sName').focus();return}
+ const pk=packet();let ok=false;
+ try{const db2=await claude.use('db');const user=await claude.use('user');const id=user&&await user.id();
+  if(db2&&id){const ref=db2.doc('submissions/'+id);const old=await ref.get();const hist=old.exists?((old.data().history)||[]):[];
+   await ref.set({latest:pk,history:[pk,...hist.filter(h=>h.at!==pk.at)].slice(0,8)});ok=true}}catch(e){}
+ if(ok){msg.textContent='Turned in! Your teacher can see it now.';$('#turnBox').innerHTML='';return}
+ msg.textContent='';
+ $('#turnBox').innerHTML=`<div class="banner"><p style="margin:0 0 6px">Online turn-in is not available for you here. Copy this code and send it to your teacher instead.</p><textarea id="turnCode" class="code" readonly>${esc('ESSAY1:'+btoa(unescape(encodeURIComponent(JSON.stringify(pk)))))}</textarea><button class="btn ghost" id="codeCopy" style="margin-top:8px">Copy turn-in code</button></div>`;
+}
+
+/* ---------- teacher dashboard ---------- */
+let teacherOn=false,SUBS={},DEMO=null;
+const NEEDS=[...CATS.map(c=>({k:'e:'+c,n:c})),...RUBRIC.filter(r=>r.k!=='conventions').map(r=>({k:'r:'+r.k,n:typeof r.n==='string'?r.n:'Support and details'}))];
+NEEDS.find(n=>n.k==='r:language').n='Word choice (rubric)';
+function students(){const all=DEMO||Object.values(SUBS);const g=$('#fGrade').value,t=$('#fType').value;return all.filter(p=>p&&p.name&&(!g||p.grade===g)&&(!t||p.type===t))}
+function vec(p){const tot=Math.max(1,Object.values(p.ec||{}).reduce((a,b)=>a+b,0));
+ return NEEDS.map(n=>n.k[0]==='e'?Math.min(1,(p.ec[n.k.slice(2)]||0)/Math.max(3,tot*0.6)):Math.max(0,(3-(p.scores[n.k.slice(2)]||3))/2))}
+const dist=(a,b)=>Math.sqrt(a.reduce((s,x,i)=>s+(x-b[i])**2,0));
+function makeGroups(list){
+ const V=new Map(list.map(p=>[p,vec(p)]));let left=[...list];const groups=[];
+ while(left.length>=3){
+  let best=null;for(let i=0;i<left.length;i++)for(let j=i+1;j<left.length;j++){const d=dist(V.get(left[i]),V.get(left[j]));if(!best||d<best.d)best={d,a:left[i],b:left[j]}}
+  let third=null;left.forEach(c=>{if(c===best.a||c===best.b)return;const d=dist(V.get(c),V.get(best.a))+dist(V.get(c),V.get(best.b));if(!third||d<third.d)third={d,c}});
+  const g=[best.a,best.b,third.c];groups.push(g);left=left.filter(x=>!g.includes(x));
+ }
+ if(left.length===2)groups.push(left);
+ else if(left.length===1&&groups.length){let bi=0,bd=1e9;groups.forEach((g,i)=>{const d=g.reduce((s,m)=>s+dist(V.get(m),V.get(left[0])),0)/g.length;if(d<bd){bd=d;bi=i}});groups[bi].push(left[0])}
+ else if(left.length===1)groups.push(left);
+ return groups.map(g=>{const sum=NEEDS.map((n,i)=>g.reduce((s,m)=>s+V.get(m)[i],0));const order=sum.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).filter(x=>x[0]>0);
+  return {members:g,focus:order.slice(0,2).map(x=>NEEDS[x[1]].n)}});
+}
+function renderDash(){
+ if(!teacherOn)return;const L=students(),box=$('#dash');
+ if(!L.length){box.innerHTML=`<div class="card"><p class="empty" style="margin:0">No turned-in essays yet${$('#fGrade').value||$('#fType').value?' for this filter':''}. When students press "Turn in to my teacher," their results show up here. Press "Preview with a sample class" to see how it looks.</p></div>`;return}
+ const n=L.length,avg=k=>L.reduce((s,p)=>s+(p.scores[k]||0),0)/n,avgTot=L.reduce((s,p)=>s+p.total,0)/n;
+ const errShare=CATS.map(c=>({c,k:L.filter(p=>(p.ec[c]||0)>0).length,t:L.reduce((s,p)=>s+(p.ec[c]||0),0)})).sort((a,b)=>b.k-a.k||b.t-a.t);
+ const rubShare=RUBRIC.map(r=>({r,below:L.filter(p=>(p.scores[r.k]||0)<3).length,a:avg(r.k)}));
+ const priorities=[...errShare.filter(e=>e.k/n>0.5).map(e=>`${e.c}: ${e.k} of ${n} students (${Math.round(100*e.k/n)}%) made this mistake`),...rubShare.filter(x=>x.below/n>0.5).map(x=>`${typeof x.r.n==='string'?x.r.n:'Support and details'}: ${x.below} of ${n} students scored below 3`)];
+ const groups=makeGroups([...L].sort((a,b)=>a.name.localeCompare(b.name)));
+ const scCell=v=>`<span class="sc l${v}">${v}</span>`;
+ box.innerHTML=`${DEMO?'<div class="banner">Sample class shown, made up for preview. <button class="btn ghost" id="demoOff">Show my real class</button></div>':''}
+ <div class="kpis"><div class="kpi"><b>${n}</b><span>students</span></div><div class="kpi"><b>${avgTot.toFixed(1)}</b><span>average score of 20</span></div><div class="kpi"><b>${(L.reduce((s,p)=>s+(p.errors||[]).length,0)/n).toFixed(1)}</b><span>mistakes per essay</span></div></div>
+ <div class="card" style="margin-bottom:20px"><h3>What most of the class needs</h3>${priorities.length?'<ul>'+priorities.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="empty">No single skill is a problem for more than half the class. Check the small groups below.</p>'}</div>
+ <div class="dash">
+  <div class="card"><h3>Mistakes: share of students</h3>${errShare.map(e=>`<div class="hbar ${e.k/n>0.5?'need':''}"><span>${esc(e.c)}</span><span class="tr"><i style="width:${100*e.k/n}%"></i></span><span class="v">${Math.round(100*e.k/n)}%</span></div>`).join('')}<p class="small">Red bars: more than half the class.</p></div>
+  <div class="card"><h3>Rubric: class average</h3>${rubShare.map(x=>`<div class="hbar ${x.a<2.5?'need':''}"><span>${esc(typeof x.r.n==='string'?x.r.n:'Support/details')}</span><span class="tr"><i style="width:${x.a*25}%"></i></span><span class="v">${x.a.toFixed(1)}</span></div>`).join('')}<p class="small">Out of 4. Red bars: average under 2.5.</p></div>
+ </div>
+ <h3 style="margin-top:26px">Small groups of three</h3>
+ <p class="small">Each student is grouped with the classmates whose mistakes and rubric scores are most like theirs. Leftover students join the closest group.</p>
+ <div class="groups">${groups.map((g,i)=>`<div class="grp"><h3>Group ${i+1}</h3><div class="small">Work on: ${esc(g.focus.join(' and ')||'Enrichment')}</div><ul>${g.members.map(m=>'<li>'+esc(m.name)+' <span class="small">('+m.total+'/20)</span></li>').join('')}</ul></div>`).join('')}</div>
+ <h3 style="margin-top:26px">Each student's errors</h3>
+ <table class="stack"><thead><tr><th>Student</th><th>Essay</th><th>Score</th><th>Rubric F·O·S·W·G</th><th>Mistakes by type</th><th></th></tr></thead><tbody>
+ ${[...L].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small">${new Date(p.at).toLocaleDateString()}</div></td><td>Gr ${esc(p.grade)} ${esc(TYPES[p.type]||'')}<div class="small">${esc(p.title)}</div></td><td><b>${p.total}</b>/20</td><td>${RUBRIC.map(r=>scCell(p.scores[r.k]||1)).join(' ')}</td><td>${CATS.filter(c=>p.ec[c]).map(c=>esc(c)+' '+p.ec[c]).join(', ')||'None'}<details class="stu"><summary class="small">See mistakes</summary><ul>${(p.errors||[]).map(e=>`<li>${esc(e.type)}: <span class="old">${esc(e.original)}</span> → <span class="new">${esc(e.correction)}</span></li>`).join('')}</ul></details></td><td>${DEMO?'':`<button class="btn ghost" data-del="${esc(p._id||'')}">Remove</button>`}</td></tr>`).join('')}
+ </tbody></table>
+ <p class="small">Rubric letters: F Focus, O Organization, S Support/details, W Word choice, G Grammar and spelling.</p>`;
+}
+function demoClass(){
+ const names=['Ava','Ben','Carlos','Dani','Eli','Fatima','Grace','Hiro','Isla','Jamal','Kira','Liam','Mei','Noah'];let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ return names.map((nm,i)=>{const ec={};CATS.forEach(c=>ec[c]=0);const pat=i%4;
+  ec.Capitalization=Math.round(r()*2)+(pat===0?3:0);ec.Punctuation=Math.round(r()*2)+(pat===1?3:1);ec.Spelling=Math.round(r()*3)+(pat===2?2:0);ec['Run-on sentence']=pat===3?2:Math.round(r());ec.Grammar=Math.round(r()*1.5);
+  const sc={focus:3+Math.round(r()*0.8),organization:pat===3?2:3,evidence:2+Math.round(r()*1.6),language:2+Math.round(r()),conventions:Math.max(1,4-Math.round((ec.Capitalization+ec.Punctuation+ec.Spelling)/3))};
+  const errors=[];CATS.forEach(c=>{for(let k=0;k<ec[c];k++)errors.push({type:c,original:'(sample)',correction:'(sample)'})});
+  return {name:nm,grade:i%2?'5':'4',type:['opinion','informative','narrative'][i%3],title:'Sample essay',at:Date.now()-i*36e5,scores:sc,total:Object.values(sc).reduce((a,b)=>a+b,0),ec,errors}});
+}
+$('#fGrade').addEventListener('change',renderDash);$('#fType').addEventListener('change',renderDash);
+$('#demoBtn').addEventListener('click',()=>{DEMO=demoClass();renderDash()});
+$('#dash').addEventListener('click',async e=>{if(e.target.id==='demoOff'){DEMO=null;renderDash();return}
+ const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again';return}
+ try{const db2=await claude.use('db');await db2.doc('submissions/'+b.dataset.del).delete()}catch(x){$('#dStat').textContent='Could not remove.'}});
+$('#codeAdd').addEventListener('click',async()=>{
+ const codes=($('#codeIn').value.match(/ESSAY1:[A-Za-z0-9+/=]+/g)||[]);let added=0;
+ try{const db2=await claude.use('db');for(const c of codes){try{const pk=JSON.parse(decodeURIComponent(escape(atob(c.slice(7)))));if(!pk||!pk.name||!pk.scores)continue;
+   const id='code-'+String(pk.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40);await db2.doc('submissions/'+id).set({latest:pk,history:[pk]});added++}catch(x){}}}catch(x){}
+ $('#codeMsg').textContent=added?`Added ${added} result${added>1?'s':''}.`:'No valid codes found.';if(added)$('#codeIn').value='';
+});
+async function startTeacher(){
+ try{const user=await claude.use('user');if(!user||!(await user.canEdit()))return;const db2=await claude.use('db');if(!db2)return;
+  teacherOn=true;TABS.push(['teacher','Teacher']);renderTabs();route();
+  $('#dStat').textContent='Loading…';const tm=setTimeout(()=>{$('#dStat').textContent='Still loading. Data may be out of date.'},10000);
+  db2.collection('submissions').onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);$('#dStat').textContent=''}
+   SUBS={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.latest)SUBS[d.id]=Object.assign({},v.latest,{_id:d.id})});renderDash()},
+   err=>{clearTimeout(tm);$('#dStat').textContent='Class data could not be loaded.'});
+  renderDash();
+ }catch(e){}
+}
+
+/* ---------- notes ---------- */
+function renderNotes(){
+ const N=S.notes;if(S.noteSel&&!N.some(n=>n.id===S.noteSel))S.noteSel=null;if(!S.noteSel&&N.length)S.noteSel=N[0].id;
+ $('#nlist').innerHTML=N.length?N.map(n=>`<li><button data-n="${esc(n.id)}" aria-current="${n.id===S.noteSel}">${esc(n.title||'Untitled note')}<small>${new Date(n.at).toLocaleDateString()}</small></button></li>`).join(''):'<li class="empty">No notes yet.</li>';
+ const n=N.find(x=>x.id===S.noteSel);
+ $('#noteEd').innerHTML=n?`<div class="field"><label for="nTitle">Title</label><input type="text" id="nTitle" value="${esc(n.title)}"></div><div class="paper"><textarea class="ruled" id="nBody" rows="12" aria-label="Note">${esc(n.body)}</textarea></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="delNote">Delete note</button><span class="status" id="delAsk"></span></div>`:'<p class="empty">Make a new note to save ideas, facts, and words you want to use.</p>';
+}
+$('#newNote').addEventListener('click',()=>{const n={id:'n'+Date.now().toString(36),title:'',body:'',at:Date.now()};S.notes.unshift(n);S.noteSel=n.id;save();renderNotes();$('#nTitle').focus()});
+$('#nlist').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;S.noteSel=b.dataset.n;save();renderNotes()});
+$('#noteEd').addEventListener('input',e=>{const n=S.notes.find(x=>x.id===S.noteSel);if(!n)return;if(e.target.id==='nTitle'){n.title=e.target.value;const b=document.querySelector(`[data-n="${n.id}"]`);if(b)b.firstChild.textContent=n.title||'Untitled note'}if(e.target.id==='nBody')n.body=e.target.value;n.at=Date.now();save()});
+let delArm=0;
+$('#noteEd').addEventListener('click',e=>{if(e.target.id!=='delNote')return;if(Date.now()-delArm>4000){delArm=Date.now();e.target.textContent='Tap again to delete';return}S.notes=S.notes.filter(n=>n.id!==S.noteSel);S.noteSel=null;delArm=0;save();renderNotes()});
+
+/* ---------- grown-ups ---------- */
+function renderStd(){
+ $('#stdIntro').textContent=`How this app lines up with North Carolina's grade ${S.grade} English Language Arts standards. Each row shows the 2017 code first, then the 2026 code.`;
+ $('#stdBody').innerHTML=STDS[S.grade].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+
+function renderAll(){syncSeg();renderParts();renderVideos();renderExample();renderPlan();renderWrite();renderNotes();renderStd()}
+renderAll();route();setStat(S.savedAt?'Saved on this device':'');
+
+/* ---------- capabilities ---------- */
+(async()=>{try{sample=await claude.use('sample')}catch(e){sample=null}})();
+startTeacher();
+(async()=>{
+ try{
+  db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;
+  uid=await user.id();if(!uid)return;
+  dbRef=db.collection('data/users/'+uid).doc('app');
+  const snap=await dbRef.get();
+  if(snap.exists){const d=snap.data();if(d&&(d.savedAt||0)>(S.savedAt||0)){S=Object.assign(blank(),JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();route()}lastWritten=JSON.stringify(d)}
+  if(JSON.stringify(S)!==lastWritten&&S.savedAt)save();else setStat('Saved to your account');
+ }catch(e){dbRef=null}
+})();
+}
+</script>
+</body>
+</html>
